@@ -59,10 +59,22 @@
    "number": 1,
    "title": "The Resonance of Ash",
    "panels": 30
+  },
+  {
+   "number": 2,
+   "title": "Currents of the Market",
+   "panels": 30
+  },
+  {
+   "number": 3,
+   "title": "The Hidden Tone",
+   "panels": 30
   }
  ],
  "recaps": [
-  "On the somber anniversary of her clan's downfall, Ryn visits the scorched ruins to sound their ancestral bronze bell one last time. The solitary chime summons an enigmatic masked warrior who defends himself using a secret technique known only to Ryn's long-lost brother."
+  "On the somber anniversary of her clan's downfall, Ryn visits the scorched ruins to sound their ancestral bronze bell one last time. The solitary chime summons an enigmatic masked warrior who defends himself using a secret technique known only to Ryn's long-lost brother.",
+  "Ryn pursues the masked warrior into the bustling river bazaar, desperate for answers about her brother's fate. A clever courier named Tavi steps in to help her dodge an ambush, only to create an entirely new crisis.",
+  "Tavi returns the ancestral bell to Ryn after accidentally striking a resonance that projects a luminous trail across the room. The map points directly to her clan's forgotten highland training hall, accompanied by a strict command to travel without company."
  ],
  "created": "2026-12-04"
 }

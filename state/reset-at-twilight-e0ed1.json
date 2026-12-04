@@ -1,0 +1,64 @@
+{
+ "id": "reset-at-twilight-e0ed1",
+ "genre": "mystery adventure with a time loop",
+ "bible": {
+  "title": "Reset at Twilight",
+  "logline": "When an apprentice cartographer discovers her coastal city is trapped in a repeating single day, she must brave a sunken labyrinth to shut down the ancient engine rewinding time.",
+  "description": "Lyra is determined to draw the first complete map of the island city of Solas, but every evening at sunset, an enigmatic silver tide rises to wash the world clean and reset the day. Retaining her memories through a strange brass chronometer, Lyra teams up with a rebellious harbor diver to solve the secrets buried beneath the waves. Together, they must outsmart the city's smiling guardians before the recurring twenty-four hours collapse completely.",
+  "tags": [
+   "Time Loop",
+   "Mystery",
+   "Adventure",
+   "Fantasy"
+  ],
+  "characters": [
+   {
+    "name": "Lyra Vance",
+    "role": "Determined Cartographer Protagonist",
+    "look": "16 years old, short copper-red bob hair, wide hazel eyes, teal utility vest over a cream long-sleeved tunic, dark brown trousers, brass compass pin."
+   },
+   {
+    "name": "Kael Thorne",
+    "role": "Rogue Diver Ally",
+    "look": "17 years old, messy raven-black hair, sharp amber eyes, navy-blue waterproof coat with brass buckles, dark grey rolled-up trousers, luminous teal sea-glass pendant."
+   },
+   {
+    "name": "Master Corin",
+    "role": "Deceptive Archivist Antagonist",
+    "look": "52 years old, neat silver beard, slicked-back white hair, piercing slate-grey eyes, deep plum scholar robes with gold hem embroidery, antique brass monocle."
+   }
+  ],
+  "season_arc": "Lyra wakes every morning to the harbor bells, desperate to chart Solas's shifting layout and find the source of the twilight reset before the day wipes everyone's memories again. At the mid-season climax, Lyra and Kael discover the loop is not a natural disaster, but a defensive shield activated by Master Corin to conceal a weapon hidden under the old port. To break free in the season finale, Lyra must coordinate an intricate city-wide sequence of events across a single perfect day to disarm all four mechanical anchors before the timeline shatters forever.",
+  "episodes": [
+   "Lyra wakes to the annual harbor carnival with an eerie sense of déjà vu, only for a silent silver tidal wave to engulf the city at sunset just as she discovers a hidden map bearing her own handwriting from tomorrow.",
+   "Reset back to morning in her bed, Lyra rushes to the harbor to verify her sketches and collides with Kael, who stuns her by remembering yesterday's drowning as clearly as she does.",
+   "Lyra and Kael infiltrate the Grand Archive to inspect the city's charter, discovering all local history abruptly stops exactly one century ago today, right before a clockwork sentinel locks them in the vault.",
+   "Escaping into the sewers as twilight approaches, the pair uncovers a submerged vault door etched with Lyra's family crest just as the silver tide floods the tunnel and drowns them once more.",
+   "Starting their third loop, Lyra confronts Master Corin about her family crest, but his gentle mentor demeanor slips into chilling calm as he poisons her tea to keep her quiet.",
+   "Barely fleeing Corin's estate, Lyra meets Kael at the docks only to find him ambushed by clockwork sentinels wielding specialized nets built specifically to capture loopers.",
+   "Diving deep under the harbor piers to evade capture, the duo discovers an air-pocket cavern housing the petrified ruins of the original Solas built centuries prior.",
+   "Inside the sunken ruins, Lyra finds a glowing brass prism that powers the city's clocks, but touching it causes Kael's sea-glass pendant to shatter, freezing him completely in time.",
+   "With sunset rapidly approaching and Kael immobilized, Lyra sprints to the summit of the Great Clock Tower to insert the prism, triggering an ancient siren that turns the rising tide pitch-black.",
+   "As the final twilight chime strikes, the familiar silver wave fails to reset the city, and the Great Clock Tower cracks open to reveal a massive inverted labyrinth descending into the sky."
+  ]
+ },
+ "seed": 357478,
+ "start_date": "2026-12-04",
+ "episodes": [
+  {
+   "number": 1,
+   "title": "Echoes of Sunset",
+   "panels": 30
+  },
+  {
+   "number": 2,
+   "title": "Shared Dawn",
+   "panels": 30
+  }
+ ],
+ "recaps": [
+  "Lyra awakens to the vibrant Harbor Carnival haunted by an eerie sense of déjà vu. As twilight arrives, she unearths a mysterious map written in her own future handwriting just before a silent silver wave consumes the harbor.",
+  "Lyra wakes up to the familiar carnival morning desperate to prove the twilight disaster wasn't just a nightmare. Her frantic search for clues halts when she collides with Kael, who reveals he remembers the silver wave just as vividly."
+ ],
+ "created": "2026-12-04"
+}

@@ -43,8 +43,22 @@
   ]
  },
  "seed": 638745,
- "start_date": null,
- "episodes": [],
- "recaps": [],
+ "start_date": "2026-12-04",
+ "episodes": [
+  {
+   "number": 1,
+   "title": "The Spark of Brass",
+   "panels": 30
+  },
+  {
+   "number": 2,
+   "title": "Locked Behind Brass",
+   "panels": 30
+  }
+ ],
+ "recaps": [
+  "Apprentice clockmaker Ren's peaceful work is shattered when the formidable Duke Luke Sterling storms into her shop with an imperial ultimatum. Handed a broken royal heirloom, Ren's simple touch unleashes an ancient light that changes her destiny forever.",
+  "Aurelia attempts to dismiss the relic's blinding glow as a routine alchemical mishap, but Duke Luke refuses to buy the deception. Sensing forbidden magic, the Duke places the shop under imperial lockdown, sealing them both inside until the heirloom is completely restored."
+ ],
  "created": "2026-12-04"
 }

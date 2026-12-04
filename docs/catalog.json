@@ -1,7 +1,342 @@
 {
- "updated": "2026-12-04T06:49:28.893539Z",
+ "updated": "2026-12-04T08:01:35Z",
  "languages": [
   "en"
  ],
- "series": []
+ "series": [
+  {
+   "id": "the-bell-of-ash-d0e2d",
+   "title": "The Bell of Ash",
+   "genre": "martial arts murim revenge and redemption",
+   "logline": "A disgraced martial artist seeks revenge on the clan that ruined her family, only to discover the bell she carries can expose a betrayal—and awaken a greater danger.",
+   "description": "In a mountain realm where rival schools settle disputes through skill and honor, Ryn Vale returns to the ruins of her home with one goal: find the master who betrayed her family. A young courier, an old bell, and a trail of hidden choices challenge her to decide whether justice means striking back or breaking the cycle.",
+   "tags": [
+    "martial arts",
+    "murim",
+    "revenge",
+    "redemption"
+   ],
+   "cover": "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/cover.webp",
+   "total_planned": 50,
+   "next_release": null,
+   "episodes": [
+    {
+     "number": 1,
+     "title": "The Resonance of Ash",
+     "release_date": "2026-12-04",
+     "free": true,
+     "pages": {
+      "en": [
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p01.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p02.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p03.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p04.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p05.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p06.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p07.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p08.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p09.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p10.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p11.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p12.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p13.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p14.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p15.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p16.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p17.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p18.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p19.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p20.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p21.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p22.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p23.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p24.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p25.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p26.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p27.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p28.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p29.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep001/p30.webp"
+      ]
+     }
+    },
+    {
+     "number": 2,
+     "title": "Currents of the Market",
+     "release_date": "2026-12-04",
+     "free": true,
+     "pages": {
+      "en": [
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p01.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p02.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p03.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p04.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p05.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p06.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p07.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p08.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p09.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p10.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p11.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p12.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p13.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p14.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p15.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p16.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p17.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p18.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p19.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p20.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p21.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p22.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p23.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p24.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p25.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p26.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p27.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p28.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p29.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep002/p30.webp"
+      ]
+     }
+    },
+    {
+     "number": 3,
+     "title": "The Hidden Tone",
+     "release_date": "2026-12-04",
+     "free": true,
+     "pages": {
+      "en": [
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p01.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p02.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p03.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p04.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p05.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p06.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p07.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p08.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p09.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p10.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p11.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p12.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p13.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p14.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p15.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p16.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p17.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p18.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p19.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p20.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p21.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p22.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p23.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p24.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p25.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p26.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p27.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p28.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p29.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-bell-of-ash-d0e2d/en/ep003/p30.webp"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-clockwork-crown-04038",
+   "title": "The Clockwork Crown",
+   "genre": "romance fantasy with a secret royal identity",
+   "logline": "A runaway crown princess living as a humble clockmaker must repair a forbidden royal relic for the empire's sternest investigator without exposing her true bloodline or her growing feelings for him.",
+   "description": "Disguised as an ordinary clockmaker's apprentice, Crown Princess Aurelia wants nothing to do with the court that betrayed her. But when the fearsome Duke Luke brings a damaged imperial core to her workshop, one slip of her hereditary magic could cost her freedom. Caught between a web of courtly treason and an unexpected romance, she must keep her ticking heart a secret.",
+   "tags": [
+    "Romance Fantasy",
+    "Secret Royalty",
+    "Opposites Attract",
+    "Mystery"
+   ],
+   "cover": "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/cover.webp",
+   "total_planned": 50,
+   "next_release": null,
+   "episodes": [
+    {
+     "number": 1,
+     "title": "The Spark of Brass",
+     "release_date": "2026-12-04",
+     "free": true,
+     "pages": {
+      "en": [
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p01.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p02.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p03.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p04.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p05.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p06.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p07.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p08.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p09.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p10.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p11.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p12.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p13.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p14.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p15.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p16.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p17.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p18.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p19.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p20.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p21.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p22.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p23.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p24.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p25.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p26.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p27.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p28.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p29.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep001/p30.webp"
+      ]
+     }
+    },
+    {
+     "number": 2,
+     "title": "Locked Behind Brass",
+     "release_date": "2026-12-04",
+     "free": true,
+     "pages": {
+      "en": [
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p01.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p02.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p03.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p04.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p05.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p06.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p07.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p08.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p09.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p10.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p11.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p12.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p13.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p14.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p15.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p16.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p17.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p18.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p19.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p20.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p21.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p22.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p23.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p24.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p25.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p26.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p27.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p28.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p29.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/the-clockwork-crown-04038/en/ep002/p30.webp"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "reset-at-twilight-e0ed1",
+   "title": "Reset at Twilight",
+   "genre": "mystery adventure with a time loop",
+   "logline": "When an apprentice cartographer discovers her coastal city is trapped in a repeating single day, she must brave a sunken labyrinth to shut down the ancient engine rewinding time.",
+   "description": "Lyra is determined to draw the first complete map of the island city of Solas, but every evening at sunset, an enigmatic silver tide rises to wash the world clean and reset the day. Retaining her memories through a strange brass chronometer, Lyra teams up with a rebellious harbor diver to solve the secrets buried beneath the waves. Together, they must outsmart the city's smiling guardians before the recurring twenty-four hours collapse completely.",
+   "tags": [
+    "Time Loop",
+    "Mystery",
+    "Adventure",
+    "Fantasy"
+   ],
+   "cover": "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/cover.webp",
+   "total_planned": 50,
+   "next_release": null,
+   "episodes": [
+    {
+     "number": 1,
+     "title": "Echoes of Sunset",
+     "release_date": "2026-12-04",
+     "free": true,
+     "pages": {
+      "en": [
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p01.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p02.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p03.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p04.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p05.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p06.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p07.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p08.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p09.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p10.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p11.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p12.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p13.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p14.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p15.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p16.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p17.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p18.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p19.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p20.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p21.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p22.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p23.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p24.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p25.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p26.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p27.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p28.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p29.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep001/p30.webp"
+      ]
+     }
+    },
+    {
+     "number": 2,
+     "title": "Shared Dawn",
+     "release_date": "2026-12-04",
+     "free": true,
+     "pages": {
+      "en": [
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p01.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p02.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p03.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p04.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p05.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p06.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p07.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p08.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p09.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p10.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p11.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p12.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p13.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p14.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p15.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p16.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p17.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p18.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p19.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p20.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p21.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p22.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p23.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p24.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p25.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p26.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p27.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p28.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p29.webp",
+       "https://PokingMan.github.io/ryc-comics-factory/series/reset-at-twilight-e0ed1/en/ep002/p30.webp"
+      ]
+     }
+    }
+   ]
+  }
+ ]
 }
