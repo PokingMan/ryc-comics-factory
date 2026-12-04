@@ -251,7 +251,10 @@ def letter_panel(img, items, lang):
     d0 = ImageDraw.Draw(img)
     boxes = []
     for it in items:
-        lines = wrap(d0, it["text"], fnt, int(W * 0.62)) or [""]
+        txt = it["text"]
+        lines = wrap(d0, txt, fnt, int(W * 0.62)) or [""]
+        if it.get("who"):
+            lines = [it["who"].upper() + ":"] + lines
         tw = max(d0.textlength(l, font=fnt) for l in lines)
         boxes.append((it, lines, int(tw + pad * 2), int(lh * len(lines) + pad * 1.4)))
     total = sum(b[3] + pad + 20 for b in boxes) + pad
@@ -271,8 +274,9 @@ def letter_panel(img, items, lang):
             d.polygon([(tx - 13, y + bh - 3), (tx + 13, y + bh - 3), (tx, y + bh + 22)], fill="white")
             d.line([(tx - 13, y + bh - 1), (tx, y + bh + 22), (tx + 13, y + bh - 1)], fill=(20, 20, 20), width=3)
         ty = y + int(pad * 0.7)
-        for l in lines:
-            d.text((x + (bw - d.textlength(l, font=fnt)) / 2, ty), l, font=fnt, fill=(15, 15, 15))
+        for j, l in enumerate(lines):
+            col = (170, 40, 90) if (j == 0 and it.get("who")) else (15, 15, 15)
+            d.text((x + (bw - d.textlength(l, font=fnt)) / 2, ty), l, font=fnt, fill=col)
             ty += lh
         y += bh + pad + 20
     return canvas
@@ -403,6 +407,28 @@ def extend_outline(s):
     save(s)
 
 
+def text_card(lines, W=800):
+    """A dark story card drawn in code: series intro or 'Previously...' recap."""
+    d0 = ImageDraw.Draw(Image.new("RGB", (W, 10)))
+    blocks, y = [], 70
+    for kind, txt in lines:
+        f = get_font(int(W * (0.055 if kind == "h" else 0.04 if kind == "b" else 0.036)), "en")
+        ls = wrap(d0, txt, f, int(W * 0.84))
+        blocks.append((kind, f, ls))
+        y += len(ls) * int(f.size * 1.35) + 26
+    H = max(500, y + 50)
+    img = Image.new("RGB", (W, H), (22, 14, 40))
+    d = ImageDraw.Draw(img)
+    y = 70
+    for kind, f, ls in blocks:
+        col = (255, 214, 102) if kind == "h" else (255, 255, 255) if kind == "b" else (215, 210, 235)
+        for l in ls:
+            d.text(((W - d.textlength(l, font=f)) / 2, y), l, font=f, fill=col)
+            y += int(f.size * 1.35)
+        y += 26
+    return img
+
+
 def make_episode(s, n):
     while len(s["bible"]["episodes"]) < n:
         extend_outline(s)
@@ -410,66 +436,63 @@ def make_episode(s, n):
     P = CFG["panels_per_episode"]
     summary = b["episodes"][n - 1] if n - 1 < len(b["episodes"]) else "Continue the story."
     log(f"[{b['title']}] episode {n}: {summary}")
-    head = ask_json("You are a top webtoon scriptwriter. " + SAFETY, json.dumps({
-        "series": b["title"], "previous_episodes": s["recaps"][-3:], "this_episode": summary,
-        "task": f"Plan episode {n} as 3 short story beats (setup, rising tension, cliffhanger).",
-        "format": {"title": "episode title", "summary": "2 sentence recap",
-                   "beats": ["beat 1", "beat 2", "beat 3"]}}))
-    beats = (head.get("beats") or [summary])[:3]
-    while len(beats) < 3:
-        beats.append(beats[-1])
-    per = [P // 3 + (1 if k < P % 3 else 0) for k in range(3)]
-    panels = []
-    for k, beat in enumerate(beats):
-        chunk = ask_json("You are a top webtoon scriptwriter. " + SAFETY, json.dumps({
-            "series": b["title"], "characters": [{"name": c["name"], "role": c.get("role", "")} for c in b["characters"]],
-            "episode": n, "beat": beat, "part": f"{k + 1} of 3",
-            "previous_panels": [p.get("scene", "") for p in panels[-2:]],
-            "rules": f"Exactly {per[k]} panels. Vary shots. Max 2 speech lines per panel, max 14 words each. "
-                     "Some panels silent." + (" The last panel is a cliffhanger." if k == 2 else ""),
-            "format": {"panels": [{"shot": "wide|medium|close-up", "scene": "what we SEE, no text",
-                                   "characters": ["names"], "narration": "optional short caption",
-                                   "dialogue": [{"speaker": "name", "text": "line"}]}]}}))
-        panels += [p for p in chunk.get("panels", []) if isinstance(p, dict)][:per[k]]
-    script = {"title": head.get("title", f"Episode {n}"), "summary": head.get("summary", summary)}
+    chars = [{"name": c["name"], "role": c.get("role", "")} for c in b["characters"]]
+    script = ask_json(
+        "You are a top webtoon scriptwriter. Readers must ALWAYS understand who is who, where they are and what is "
+        "happening, just from the pictures and the words. " + SAFETY,
+        json.dumps({
+            "series": b["title"], "logline": b.get("logline", ""), "characters": chars,
+            "story_so_far": s["recaps"][-3:], "this_episode": summary, "episode_number": n,
+            "rules": [
+                f"Exactly {P} panels, telling ONE clear story from start to finish, in order.",
+                "Use 2-4 scenes. Every panel names its scene's place and time of day; keep them the SAME for all panels in a scene.",
+                "Start each new scene with a wide establishing panel and a narration caption that says where we are.",
+                "Show every important action in a picture. Never skip from one event to another without showing how.",
+                "Use narration captions to explain anything the picture cannot show (who someone is, what just happened, what a character feels).",
+                "The first time a character appears, the narration or dialogue says their name.",
+                "Dialogue: max 2 lines per panel, max 18 words each, natural and clear. Every line has a speaker from the character list.",
+                "The last panel is a clear cliffhanger."],
+            "format": {"title": "episode title", "recap": "2-3 sentence summary of what happened in this episode",
+                       "panels": [{"place": "e.g. 'busy riverside lantern market'", "time": "morning|day|sunset|night",
+                                   "shot": "wide|medium|close-up", "action": "exactly what we SEE, one clear moment, no text",
+                                   "characters": ["names in the picture"], "narration": "caption or empty",
+                                   "dialogue": [{"speaker": "name", "text": "line"}]}]}
+        }))
+    panels = [p for p in script.get("panels", []) if isinstance(p, dict)][:P]
     if len(panels) < 8:
         raise RuntimeError("script too short")
     looks = {c["name"]: c["look"] for c in b["characters"]}
-    items = []
-    for p in panels:
+    W = CFG["panel_width"]
+    out_dir = os.path.join(DOCS, "series", s["id"], "en", f"ep{n:03d}")
+    k = 0
+    # opening card: series intro on ep 1, "Previously..." on later episodes
+    if n == 1:
+        lines = [("h", b["title"]), ("s", b.get("logline", ""))] + [("b", f"{c['name']}: {c.get('role', '')}") for c in b["characters"][:4]]
+    else:
+        lines = [("h", f"Episode {n}"), ("b", "Previously..."), ("s", " ".join(s["recaps"][-1:]))]
+    k += 1
+    save_webp(text_card(lines, W), os.path.join(out_dir, f"p{k:02d}.webp"))
+    for i, p in enumerate(panels):
+        names = [c for c in (p.get("characters") or []) if c in looks]
+        who = " ".join(f"{c}: {looks[c]}." for c in names) or "No main characters in this shot."
+        shot = str(p.get("shot", "medium"))
+        h = 560 if "wide" in shot else 1000
+        prompt = (f"{CFG['art_style']}. {shot} shot. Place: {p.get('place', '')}, {p.get('time', 'day')}. "
+                  f"{p.get('action', p.get('scene', ''))}. {who} No text, no speech bubbles, no letters, no watermark.")
+        img = make_image(prompt, s["seed"] + n * 100 + i, W, h)
         it = []
         if p.get("narration"):
             it.append({"kind": "narration", "text": str(p["narration"])})
         for dl in (p.get("dialogue") or [])[:2]:
             if isinstance(dl, dict) and dl.get("text"):
-                it.append({"kind": "speech", "text": str(dl["text"])})
-        items.append(it)
-    flat = [x["text"] for it in items for x in it]
-    lettering = {"en": items}
-    for lang in CFG["languages"]:
-        if lang == "en":
-            continue
-        tr, k, li = translate(flat, lang), 0, []
-        for it in items:
-            li.append([{**x, "text": tr[k + j]} for j, x in enumerate(it)])
-            k += len(it)
-        lettering[lang] = li
-    W = CFG["panel_width"]
-    for i, p in enumerate(panels):
-        names = [c for c in (p.get("characters") or []) if c in looks]
-        who = " ".join(f"{c} ({looks[c]})." for c in names)
-        shot = str(p.get("shot", "medium"))
-        h = 560 if "wide" in shot else 1000
-        prompt = f"{CFG['art_style']}. {shot} shot. {p.get('scene', '')}. {who} No text, no speech bubbles, no letters, no watermark."
-        img = make_image(prompt, s["seed"] + n * 100 + i, W, h)
-        for lang in CFG["languages"]:
-            out = letter_panel(img.copy(), lettering.get(lang, items)[i], lang)
-            save_webp(out, os.path.join(DOCS, "series", s["id"], lang, f"ep{n:03d}", f"p{i + 1:02d}.webp"))
+                it.append({"kind": "speech", "text": str(dl["text"]), "who": str(dl.get("speaker", ""))[:24]})
+        k += 1
+        save_webp(letter_panel(img, it, "en"), os.path.join(out_dir, f"p{k:02d}.webp"))
         log(f"  panel {i + 1}/{len(panels)}")
     if not s["start_date"]:
         s["start_date"] = today().isoformat()
-    s["episodes"].append({"number": n, "title": script.get("title", f"Episode {n}"), "panels": len(panels)})
-    s["recaps"].append(script.get("summary", summary))
+    s["episodes"].append({"number": n, "title": script.get("title", f"Episode {n}"), "panels": k})
+    s["recaps"].append(script.get("recap", summary))
     save(s)
 
 

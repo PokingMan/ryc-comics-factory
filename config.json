@@ -2,7 +2,7 @@
   "active_series": 3,
   "max_series": 6,
   "episodes_per_series": 50,
-  "panels_per_episode": 30,
+  "panels_per_episode": 24,
   "episodes_per_run": 2,
   "max_minutes_per_run": 300,
   "launch_episodes": 3,
