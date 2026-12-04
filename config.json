@@ -1,0 +1,25 @@
+{
+  "active_series": 3,
+  "max_series": 6,
+  "episodes_per_series": 50,
+  "panels_per_episode": 30,
+  "episodes_per_run": 2,
+  "max_minutes_per_run": 300,
+  "launch_episodes": 3,
+  "release_every_days": 7,
+  "free_episodes": 3,
+  "languages": ["en"],
+  "genres": [
+    "romance fantasy with a secret royal identity",
+    "action hunter who levels up after a dungeon disaster",
+    "school comedy with a chaotic friend group",
+    "martial arts murim revenge and redemption",
+    "cozy slice of life at a small family food stall",
+    "mystery adventure with a time loop"
+  ],
+  "art_style": "Korean webtoon manhwa style, clean line art, soft cel shading, vibrant colors, detailed background, cinematic lighting, high quality digital illustration",
+  "image_model": "flux",
+  "text_model": "openai",
+  "panel_width": 800,
+  "seconds_between_images": 6
+}

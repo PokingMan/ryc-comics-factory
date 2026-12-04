@@ -1,0 +1,45 @@
+name: RYC Comics Factory
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # every 2 hours
+  workflow_dispatch:          # "Run workflow" button for a manual run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comics-factory
+  cancel-in-progress: false
+
+jobs:
+  make-comics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          pip install requests pillow
+          mkdir -p fonts
+          [ -f fonts/comic.ttf ] || curl -sL -o fonts/comic.ttf https://github.com/google/fonts/raw/main/ofl/comicneue/ComicNeue-Bold.ttf || true
+
+      - name: Make comics
+        env:
+          POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: python factory.py
+
+      - name: Save new episodes
+        if: always()
+        run: |
+          git config user.name "ryc-comics-bot"
+          git config user.email "ryc-comics-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "New comics $(date -u +%F-%H%M)"
+          git push
