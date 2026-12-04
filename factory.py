@@ -49,34 +49,55 @@ def headers():
 
 
 # ---------------------------------------------------------------- AI calls
-def ask_text(system, user, retries=5):
+TEXT_MODELS = CFG.get("text_models") or [CFG.get("text_model", "openai"), "openai-fast", "mistral", "deepseek", "qwen-coder"]
+_model_i = 0
+
+
+def ask_text(system, user, retries=8, json_mode=False):
+    global _model_i
     for i in range(retries):
+        model = TEXT_MODELS[_model_i % len(TEXT_MODELS)]
+        body = {"model": model,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                "seed": random.randint(1, 10**6)}
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
         try:
-            r = requests.post(
-                "https://text.pollinations.ai/openai",
-                headers={**headers(), "Content-Type": "application/json"},
-                json={"model": CFG.get("text_model", "openai"),
-                      "messages": [{"role": "system", "content": system},
-                                   {"role": "user", "content": user}],
-                      "seed": random.randint(1, 10**6)},
-                timeout=240)
+            r = requests.post("https://text.pollinations.ai/openai",
+                              headers={**headers(), "Content-Type": "application/json"}, json=body, timeout=240)
+            if r.status_code in (400, 402, 403, 404):
+                log(f"model {model} refused ({r.status_code}), trying next model")
+                _model_i += 1
+                time.sleep(3)
+                continue
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
         except Exception as e:
-            log("text retry", i + 1, e)
-            time.sleep(15 * (i + 1))
+            log("text retry", i + 1, model, e)
+            time.sleep(10 * (i + 1))
     raise RuntimeError("text API failed")
 
 
-def ask_json(system, user, tries=4):
+def show_models():
+    try:
+        r = requests.get("https://text.pollinations.ai/models", headers=headers(), timeout=60)
+        names = [m.get("name") for m in r.json() if isinstance(m, dict)]
+        log("text models available:", names)
+    except Exception as e:
+        log("could not list models:", e)
+
+
+def ask_json(system, user, tries=5):
     for _ in range(tries):
-        txt = ask_text(system + "\nReply with ONLY valid JSON. No markdown, no comments.", user)
+        txt = ask_text(system + "\nReply with ONLY valid JSON. No markdown, no comments. Keep it compact.",
+                       user, json_mode=True)
+        txt = re.sub(r"^```(json)?|```$", "", txt.strip()).strip()
         m = re.search(r"\{.*\}", txt, re.S)
         if m:
             try:
                 return json.loads(m.group(0))
             except Exception as e:
-                log("bad JSON, retrying:", e)
+                log("bad JSON, retrying:", e, "| length", len(txt))
     raise RuntimeError("could not get JSON from text API")
 
 
@@ -248,8 +269,8 @@ def new_series(existing):
         "You are the head writer of a hit webtoon studio. " + SAFETY,
         json.dumps({
             "task": f"Create an original webtoon series bible. Genre: {genre}. "
-                    f"Plan exactly {n} episodes with a strong hook in episode 1, a cliffhanger every episode, "
-                    "a mid-season twist and a satisfying season ending.",
+                    f"The season will have {n} episodes. Give the season arc and the first 10 episode summaries "
+                    "(strong hook in episode 1, cliffhanger every episode).",
             "avoid_titles": [s["bible"]["title"] for s in existing],
             "format": {
                 "title": "catchy 2-5 word title",
@@ -258,12 +279,13 @@ def new_series(existing):
                 "tags": ["3-5 short tags"],
                 "characters": [{"name": "Name", "role": "role",
                                 "look": "fixed visual description: age, hair, eyes, outfit, colors (used in every image)"}],
-                "episodes": [f"{n} one-sentence episode summaries, in order"]
+                "season_arc": "3-4 sentences: beginning, mid-season twist, ending",
+                "episodes": ["10 one-sentence episode summaries, in order"]
             }
         }))
     bible["episodes"] = [str(e) for e in bible.get("episodes", [])][:n]
     bible["characters"] = bible.get("characters", [])[:6]
-    if len(bible["episodes"]) < 10 or not bible["characters"]:
+    if len(bible["episodes"]) < 3 or not bible["characters"]:
         raise RuntimeError("series bible too short")
     sid = slug(bible["title"])
     if any(x["id"] == sid for x in existing):
@@ -289,26 +311,52 @@ def translate(texts, lang):
     return out if len(out) == len(texts) else texts
 
 
+def extend_outline(s):
+    b, n = s["bible"], CFG["episodes_per_series"]
+    have = len(b["episodes"])
+    res = ask_json("You are the head writer of a hit webtoon studio. " + SAFETY, json.dumps({
+        "series": b["title"], "logline": b.get("logline", ""), "season_arc": b.get("season_arc", ""),
+        "characters": [c["name"] for c in b["characters"]],
+        "story_so_far": b["episodes"][-10:],
+        "task": f"Write one-sentence summaries for episodes {have + 1} to {min(have + 10, n)} of {n}. "
+                "Cliffhanger every episode. Follow the season arc; the final episode ends the season.",
+        "format": {"episodes": ["summaries in order"]}}))
+    new = [str(e) for e in res.get("episodes", [])][:min(10, n - have)]
+    if not new:
+        raise RuntimeError("outline extension failed")
+    b["episodes"] += new
+    save(s)
+
+
 def make_episode(s, n):
+    while len(s["bible"]["episodes"]) < n:
+        extend_outline(s)
     b = s["bible"]
     P = CFG["panels_per_episode"]
     summary = b["episodes"][n - 1] if n - 1 < len(b["episodes"]) else "Continue the story."
     log(f"[{b['title']}] episode {n}: {summary}")
-    script = ask_json(
-        "You are a top webtoon scriptwriter. " + SAFETY,
-        json.dumps({
-            "series": b["title"], "logline": b["logline"],
-            "characters": b["characters"],
-            "previous_episodes": s["recaps"][-3:],
-            "this_episode": summary, "episode_number": n,
-            "rules": f"Exactly {P} panels. Vary shots. Max 2 speech lines per panel, max 14 words each. "
-                     "Some panels silent. End on a cliffhanger.",
-            "format": {"title": "episode title", "summary": "2 sentence recap",
-                       "panels": [{"shot": "wide|medium|close-up", "scene": "what we SEE (no text)",
-                                   "characters": ["names in panel"], "narration": "optional short caption",
-                                   "dialogue": [{"speaker": "name", "text": "line"}]}]}
-        }))
-    panels = script.get("panels", [])[:P]
+    head = ask_json("You are a top webtoon scriptwriter. " + SAFETY, json.dumps({
+        "series": b["title"], "previous_episodes": s["recaps"][-3:], "this_episode": summary,
+        "task": f"Plan episode {n} as 3 short story beats (setup, rising tension, cliffhanger).",
+        "format": {"title": "episode title", "summary": "2 sentence recap",
+                   "beats": ["beat 1", "beat 2", "beat 3"]}}))
+    beats = (head.get("beats") or [summary])[:3]
+    while len(beats) < 3:
+        beats.append(beats[-1])
+    per = [P // 3 + (1 if k < P % 3 else 0) for k in range(3)]
+    panels = []
+    for k, beat in enumerate(beats):
+        chunk = ask_json("You are a top webtoon scriptwriter. " + SAFETY, json.dumps({
+            "series": b["title"], "characters": [{"name": c["name"], "role": c.get("role", "")} for c in b["characters"]],
+            "episode": n, "beat": beat, "part": f"{k + 1} of 3",
+            "previous_panels": [p.get("scene", "") for p in panels[-2:]],
+            "rules": f"Exactly {per[k]} panels. Vary shots. Max 2 speech lines per panel, max 14 words each. "
+                     "Some panels silent." + (" The last panel is a cliffhanger." if k == 2 else ""),
+            "format": {"panels": [{"shot": "wide|medium|close-up", "scene": "what we SEE, no text",
+                                   "characters": ["names"], "narration": "optional short caption",
+                                   "dialogue": [{"speaker": "name", "text": "line"}]}]}}))
+        panels += [p for p in chunk.get("panels", []) if isinstance(p, dict)][:per[k]]
+    script = {"title": head.get("title", f"Episode {n}"), "summary": head.get("summary", summary)}
     if len(panels) < 8:
         raise RuntimeError("script too short")
     looks = {c["name"]: c["look"] for c in b["characters"]}
@@ -442,6 +490,7 @@ fetch("catalog.json?" + Date.now()).then(r => r.json()).then(c => {
 
 # ---------------------------------------------------------------- main
 def main():
+    show_models()
     all_s = load_all()
     in_prod = [s for s in all_s if len(s["episodes"]) < CFG["episodes_per_series"]]
     if len(in_prod) < CFG["active_series"] and len(all_s) < CFG["max_series"]:
