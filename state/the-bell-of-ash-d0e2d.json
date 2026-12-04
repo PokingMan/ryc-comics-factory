@@ -1,0 +1,60 @@
+{
+ "id": "the-bell-of-ash-d0e2d",
+ "genre": "martial arts murim revenge and redemption",
+ "bible": {
+  "title": "The Bell of Ash",
+  "logline": "A disgraced martial artist seeks revenge on the clan that ruined her family, only to discover the bell she carries can expose a betrayal—and awaken a greater danger.",
+  "description": "In a mountain realm where rival schools settle disputes through skill and honor, Ryn Vale returns to the ruins of her home with one goal: find the master who betrayed her family. A young courier, an old bell, and a trail of hidden choices challenge her to decide whether justice means striking back or breaking the cycle.",
+  "tags": [
+   "martial arts",
+   "murim",
+   "revenge",
+   "redemption"
+  ],
+  "characters": [
+   {
+    "name": "Ryn Vale",
+    "role": "A determined martial artist seeking the truth behind her family’s downfall",
+    "look": "Age 19; straight black hair tied in a low ponytail with a red cord; dark brown eyes; charcoal-gray training jacket, rust-red sash, black trousers, and cloth shoes"
+   },
+   {
+    "name": "Tavi Reed",
+    "role": "A quick-thinking courier who becomes Ryn’s reluctant companion",
+    "look": "Age 15; tousled chestnut hair; hazel eyes; moss-green short jacket, cream shirt, brown satchel, dark trousers, and sturdy boots"
+   },
+   {
+    "name": "Master Oren",
+    "role": "A retired teacher who knows the history of Ryn’s family",
+    "look": "Age 62; silver hair in a neat topknot; warm brown eyes; indigo robe, pale-gray belt, and wooden walking staff"
+   },
+   {
+    "name": "Sable Kest",
+    "role": "A calm and formidable leader of the Iron Crane School",
+    "look": "Age 36; sleek dark hair in a high knot; steel-gray eyes; white-and-deep-teal martial robe, silver shoulder guards, and a narrow teal sash"
+   },
+   {
+    "name": "Niko Vale",
+    "role": "Ryn’s younger brother, missing since the night their home fell",
+    "look": "Age 17; wavy black hair cut at the jaw; dark brown eyes; faded blue travel cloak, light-gray tunic, and a small copper bell charm"
+   }
+  ],
+  "season_arc": "Ryn returns to her ruined mountain home and follows a trail of martial trials toward the Iron Crane School, convinced its leader destroyed her family. Along the way, she protects Tavi, learns from Master Oren, and finds clues that her brother Niko may still be alive. Midway through the season, Ryn discovers that the school’s leader was framed and that her own family helped conceal a dangerous secret to prevent a wider conflict. In the finale, Ryn faces the person who engineered the betrayal, chooses to expose the truth rather than take revenge, and begins rebuilding the schools’ trust—while a final clue points to Niko beyond the mountains.",
+  "episodes": [
+   "On the anniversary of her family’s fall, Ryn rings a cracked bronze bell at the ruins—and a masked fighter answers by using her missing brother’s signature move.",
+   "Ryn chases the masked fighter into a crowded river market, where courier Tavi helps her escape a trap but steals the bell in the confusion.",
+   "Tavi returns the bell after hearing it play a hidden note, which reveals a map to a long-abandoned training hall—and a fresh message inside: “Come alone.”",
+   "At the hall, Ryn faces a series of moving wooden practice dummies, while Tavi spots a second set of footprints leading beneath the floor.",
+   "Master Oren emerges from the hidden passage and offers to guide Ryn, but warns that the bell’s secret could put every martial school at risk.",
+   "A tournament invitation leads the trio to the Iron Crane School, where Ryn recognizes a symbol from the night her family’s home burned.",
+   "Ryn challenges Sable Kest in a public exhibition, but stops mid-match when Sable reveals a keepsake that belonged to Niko.",
+   "The keepsake points to a sealed archive, where Tavi finds a record proving someone altered the official account of Ryn’s family’s fall—then the archive doors slam shut.",
+   "Ryn and Tavi escape with a torn page naming Master Oren as a witness, and Ryn turns on him just as masked intruders surround the school.",
+   "Oren admits he hid the full story to protect Niko, then reveals the masked fighter’s true identity: Niko himself, waiting on the other side of the school’s gates."
+  ]
+ },
+ "seed": 749709,
+ "start_date": null,
+ "episodes": [],
+ "recaps": [],
+ "created": "2026-12-04"
+}
