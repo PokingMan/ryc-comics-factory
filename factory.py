@@ -27,7 +27,8 @@ KEY = os.environ.get("POLLINATIONS_KEY", "").strip()
 SITE = os.environ.get("SITE_URL", "").rstrip("/")
 START = time.time()
 
-SAFETY = ("All-ages content (rated 4+): no gore, no sexual content, no profanity, no real people, "
+SAFETY = ("All-ages content (rated 4+): no gore, no blood, no poison, no killing or death shown, no weapons hurting anyone, "
+          "no sexual content, no profanity, no real people, "
           "no existing characters or franchises. Everything must be 100% original.")
 LANG_NAMES = {"en": "English", "vi": "Vietnamese", "es": "Spanish", "fr": "French",
               "id": "Indonesian", "th": "Thai", "pt": "Portuguese"}
