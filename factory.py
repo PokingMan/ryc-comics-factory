@@ -504,6 +504,64 @@ def build_catalog(all_series):
     log("catalog:", len(out["series"]), "series live")
 
 
+# ---------------------------------------------------------------- publish to the RYC Comics app
+RYC_KEY = os.environ.get("RYC_DEV_KEY", "").strip()
+RYC_API = os.environ.get("RYC_API", "https://api.rycsite.com").rstrip("/")
+
+
+def ryc_post(path, body):
+    r = requests.post(RYC_API + path, headers={"Authorization": f"Bearer {RYC_KEY}", "Content-Type": "application/json"},
+                      json=body, timeout=300)
+    try:
+        j = r.json()
+    except Exception:
+        j = {"error": r.text[:200]}
+    if r.status_code >= 400 or j.get("error"):
+        raise RuntimeError(f"{r.status_code} {j.get('error')}")
+    return j
+
+
+def publish_to_app(all_series):
+    """Sends every released episode to RYC Comics (api.rycsite.com comic bot API) and makes it live."""
+    if not RYC_KEY or not SITE:
+        log("publish skipped: RYC_DEV_KEY not set")
+        return
+    sent = 0
+    for s in all_series:
+        if not s.get("start_date"):
+            continue
+        b = s["bible"]
+        for e in s["episodes"]:
+            n = e["number"]
+            if e.get("published") or release_date(s, n) > today():
+                continue
+            pages = [f"{SITE}/series/{s['id']}/en/ep{n:03d}/p{i:02d}.webp" for i in range(1, e["panels"] + 1)]
+            if n == 1:
+                pages = [f"{SITE}/series/{s['id']}/cover.webp"] + pages
+            try:  # files must already be on GitHub Pages (they go up at the end of the run that made them)
+                if requests.head(pages[-1], timeout=30).status_code != 200:
+                    continue
+            except Exception:
+                continue
+            try:
+                r = ryc_post("/store/dev/api/comic", {
+                    "series": s["id"], "series_title": b["title"],
+                    "series_desc": (b.get("description") or b.get("logline") or "")[:400],
+                    "n": n, "title": e["title"], "pages": pages[:40],
+                    "price": 0 if n <= CFG["free_episodes"] else CFG.get("gem_price", 40)})
+                if r.get("status") != "live":
+                    ryc_post("/store/dev/api/comic/approve", {"series": s["id"], "n": n})
+                e["published"] = True
+                save(s)
+                sent += 1
+                log(f"published to RYC Comics: {b['title']} ep {n}")
+            except Exception as ex:
+                log(f"publish failed {b['title']} ep {n}: {ex}")
+                if "Bad key" in str(ex):
+                    return
+    log("published", sent, "episode(s) to the app")
+
+
 # ---------------------------------------------------------------- preview page
 PREVIEW_HTML = r"""<!DOCTYPE html>
 <html lang="en">
@@ -569,6 +627,7 @@ def main():
     if FAL_KEY:
         CFG["episodes_per_run"] = CFG.get("episodes_per_run_paid", 6)
     all_s = load_all()
+    publish_to_app(all_s)
     in_prod = [s for s in all_s if len(s["episodes"]) < CFG["episodes_per_series"]]
     if len(in_prod) < CFG["active_series"] and len(all_s) < CFG["max_series"]:
         try:

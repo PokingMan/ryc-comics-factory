@@ -25,5 +25,6 @@
   "panel_width": 800,
   "seconds_between_images": 6,
   "episodes_per_run_paid": 6,
-  "fal_model": "fal-ai/flux/schnell"
+  "fal_model": "fal-ai/flux/schnell",
+  "gem_price": 40
 }
