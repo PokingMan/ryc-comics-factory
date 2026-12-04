@@ -141,6 +141,7 @@ def ask_json(system, user, tries=5):
 
 
 def make_image(prompt, seed, w, h, retries=6):
+    out_h, h = h, int(h * 1.07)  # draw a bit taller, then cut off the bottom strip (removes the free-tier logo)
     for i in range(retries):
         q = urllib.parse.quote(prompt[:1400])
         url = (f"https://image.pollinations.ai/prompt/{q}?width={w}&height={h}&seed={seed}"
@@ -157,7 +158,8 @@ def make_image(prompt, seed, w, h, retries=6):
             if img.width < 200 or hi - lo < 25:
                 raise ValueError("blank or broken image")
             time.sleep(CFG.get("seconds_between_images", 6))
-            return img.resize((w, int(img.height * w / img.width)))
+            img = img.resize((w, int(img.height * w / img.width)))
+            return img.crop((0, 0, w, min(out_h, img.height)))
         except Exception as e:
             log("image retry", i + 1, e)
             seed += 7
