@@ -58,23 +58,32 @@
   {
    "number": 1,
    "title": "The Resonance of Ash",
-   "panels": 30
+   "panels": 30,
+   "published": true
   },
   {
    "number": 2,
    "title": "Currents of the Market",
-   "panels": 30
+   "panels": 30,
+   "published": true
   },
   {
    "number": 3,
    "title": "The Hidden Tone",
+   "panels": 30,
+   "published": true
+  },
+  {
+   "number": 4,
+   "title": "The Whispering Hall",
    "panels": 30
   }
  ],
  "recaps": [
   "On the somber anniversary of her clan's downfall, Ryn visits the scorched ruins to sound their ancestral bronze bell one last time. The solitary chime summons an enigmatic masked warrior who defends himself using a secret technique known only to Ryn's long-lost brother.",
   "Ryn pursues the masked warrior into the bustling river bazaar, desperate for answers about her brother's fate. A clever courier named Tavi steps in to help her dodge an ambush, only to create an entirely new crisis.",
-  "Tavi returns the ancestral bell to Ryn after accidentally striking a resonance that projects a luminous trail across the room. The map points directly to her clan's forgotten highland training hall, accompanied by a strict command to travel without company."
+  "Tavi returns the ancestral bell to Ryn after accidentally striking a resonance that projects a luminous trail across the room. The map points directly to her clan's forgotten highland training hall, accompanied by a strict command to travel without company.",
+  "Ryn enters her clan's abandoned highland hall only to trigger an ancient gauntlet of enchanted training automatons. While she fights her way through the courtyard, Tavi discovers fresh tracks proving they are not the first visitors to arrive."
  ],
  "created": "2026-12-04"
 }

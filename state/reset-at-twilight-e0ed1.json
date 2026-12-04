@@ -48,17 +48,37 @@
   {
    "number": 1,
    "title": "Echoes of Sunset",
-   "panels": 30
+   "panels": 30,
+   "published": true
   },
   {
    "number": 2,
    "title": "Shared Dawn",
+   "panels": 30,
+   "published": true
+  },
+  {
+   "number": 3,
+   "title": "The Vanishing Century",
+   "panels": 30
+  },
+  {
+   "number": 4,
+   "title": "Beneath the Crest",
+   "panels": 30
+  },
+  {
+   "number": 5,
+   "title": "Behind the Mask",
    "panels": 30
   }
  ],
  "recaps": [
   "Lyra awakens to the vibrant Harbor Carnival haunted by an eerie sense of déjà vu. As twilight arrives, she unearths a mysterious map written in her own future handwriting just before a silent silver wave consumes the harbor.",
-  "Lyra wakes up to the familiar carnival morning desperate to prove the twilight disaster wasn't just a nightmare. Her frantic search for clues halts when she collides with Kael, who reveals he remembers the silver wave just as vividly."
+  "Lyra wakes up to the familiar carnival morning desperate to prove the twilight disaster wasn't just a nightmare. Her frantic search for clues halts when she collides with Kael, who reveals he remembers the silver wave just as vividly.",
+  "Lyra and Kael sneak into the Grand Archive to consult the city's founding charter for clues about the time loop. Their startling discovery of a century-old historical blackout is cut short when an ancient guardian traps them within the vault.",
+  "Lyra and Kael flee the archive's mechanical guardian into the sprawling sewer maze beneath the harbor as dusk nears. Deep underground, they uncover an ancient locked vault bearing Lyra's family seal seconds before the silver tide sweeps them away once more.",
+  "Lyra awakens in a new loop armed with the bitter truth of Master Corin's betrayal and races to recover her family's hidden heirloom before he notices. With Kael by her side, she breaches the sunken vault only to find an impossible trap waiting inside."
  ],
  "created": "2026-12-04"
 }
