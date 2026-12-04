@@ -1,8 +1,6 @@
 name: RYC Comics Factory
 
 on:
-  schedule:
-    - cron: "17 */2 * * *"   # every 2 hours
   workflow_dispatch:          # "Run workflow" button for a manual run
 
 permissions:
