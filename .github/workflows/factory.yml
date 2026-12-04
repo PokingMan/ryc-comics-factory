@@ -33,6 +33,7 @@ jobs:
         env:
           POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: python factory.py
 
@@ -43,4 +44,5 @@ jobs:
           git config user.email "ryc-comics-bot@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -m "New comics $(date -u +%F-%H%M)"
+          git pull --rebase -X theirs || true
           git push

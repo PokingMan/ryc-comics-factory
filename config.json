@@ -8,7 +8,9 @@
   "launch_episodes": 3,
   "release_every_days": 7,
   "free_episodes": 3,
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "genres": [
     "romance fantasy with a secret royal identity",
     "action hunter who levels up after a dungeon disaster",
@@ -21,5 +23,7 @@
   "image_model": "flux",
   "text_model": "openai",
   "panel_width": 800,
-  "seconds_between_images": 6
+  "seconds_between_images": 6,
+  "episodes_per_run_paid": 6,
+  "fal_model": "fal-ai/flux/schnell"
 }

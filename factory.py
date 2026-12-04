@@ -140,7 +140,40 @@ def ask_json(system, user, tries=5):
     raise RuntimeError("could not get JSON from text API")
 
 
+FAL_KEY = os.environ.get("FAL_KEY", "").strip()
+FAL_MODEL = CFG.get("fal_model", "fal-ai/flux/schnell")
+_fal_ok = bool(FAL_KEY)
+
+
+def fal_image(prompt, seed, w, h):
+    """Paid fast images on fal.ai (about $0.003 each with Flux Schnell)."""
+    global _fal_ok
+    r = requests.post(f"https://fal.run/{FAL_MODEL}",
+                      headers={"Authorization": f"Key {FAL_KEY}", "Content-Type": "application/json"},
+                      json={"prompt": prompt[:1800], "seed": seed, "num_images": 1,
+                            "image_size": {"width": w // 16 * 16, "height": h // 16 * 16},
+                            "enable_safety_checker": True, "output_format": "jpeg"},
+                      timeout=180)
+    if r.status_code in (401, 402, 403):
+        _fal_ok = False
+        log(f"fal.ai refused ({r.status_code}: {r.text[:150]}) - out of credit? Switching to free images.")
+        raise RuntimeError("fal refused")
+    r.raise_for_status()
+    url = r.json()["images"][0]["url"]
+    img = Image.open(io.BytesIO(requests.get(url, timeout=120).content)).convert("RGB")
+    return img.resize((w, int(img.height * w / img.width)))
+
+
 def make_image(prompt, seed, w, h, retries=6):
+    if _fal_ok:
+        for i in range(3):
+            try:
+                return fal_image(prompt, seed + i, w, h)
+            except Exception as e:
+                log("fal retry", i + 1, str(e)[:150])
+                if not _fal_ok:
+                    break
+                time.sleep(5)
     out_h, h = h, int(h * 1.07)  # draw a bit taller, then cut off the bottom strip (removes the free-tier logo)
     for i in range(retries):
         q = urllib.parse.quote(prompt[:1400])
@@ -532,6 +565,9 @@ fetch("catalog.json?" + Date.now()).then(r => r.json()).then(c => {
 # ---------------------------------------------------------------- main
 def main():
     show_models()
+    log("image provider:", "fal.ai " + FAL_MODEL if FAL_KEY else "Pollinations (free)")
+    if FAL_KEY:
+        CFG["episodes_per_run"] = CFG.get("episodes_per_run_paid", 6)
     all_s = load_all()
     in_prod = [s for s in all_s if len(s["episodes"]) < CFG["episodes_per_series"]]
     if len(in_prod) < CFG["active_series"] and len(all_s) < CFG["max_series"]:
