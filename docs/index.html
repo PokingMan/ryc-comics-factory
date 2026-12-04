@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RYC Comics – Preview</title>
+<style>
+  body{margin:0;background:#111;color:#eee;font-family:-apple-system,system-ui,sans-serif}
+  header{position:sticky;top:0;background:#1b1030;padding:12px 14px;display:flex;gap:10px;align-items:center;z-index:2}
+  header b{flex:1;font-size:18px}
+  button,select{background:#3a2370;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+  .card img{width:100%;border-radius:10px;display:block}
+  .card div{font-size:14px;margin-top:6px}
+  .ep{display:block;padding:14px;border-bottom:1px solid #222;color:#eee;text-decoration:none}
+  .reader img{width:100%;max-width:800px;display:block;margin:0 auto 6px}
+  p.note{padding:0 14px;color:#aaa;font-size:14px}
+</style>
+</head>
+<body>
+<header><button id="back" hidden>‹</button><b id="h">RYC Comics</b><select id="lang"></select></header>
+<main id="m"><p class="note">Loading…</p></main>
+<script>
+let cat, lang = "en", stack = [];
+const m = document.getElementById("m"), h = document.getElementById("h"), back = document.getElementById("back");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(fn){ stack.push(fn); fn(); back.hidden = stack.length < 2; scrollTo(0,0); }
+back.onclick = () => { stack.pop(); stack[stack.length-1](); back.hidden = stack.length < 2; };
+function home(){
+  h.textContent = "RYC Comics";
+  if(!cat.series.length){ m.innerHTML = '<p class="note">No episodes released yet. The factory is working — check back soon.</p>'; return; }
+  m.innerHTML = '<div class="grid">' + cat.series.map((s,i) =>
+    `<div class="card" onclick="openSeries(${i})"><img src="${esc(s.cover)}" loading="lazy"><div>${esc(s.title)}<br><small>${s.episodes.length} eps</small></div></div>`).join("") + "</div>";
+}
+function openSeries(i){ show(() => {
+  const s = cat.series[i]; h.textContent = s.title;
+  m.innerHTML = `<p class="note">${esc(s.description)}</p>` + s.episodes.map((e,j) =>
+    `<a class="ep" href="#" onclick="openEp(${i},${j});return false">Ep ${e.number}: ${esc(e.title)} ${e.free ? "" : "💎"}</a>`).join("") +
+    (s.next_release ? `<p class="note">Next episode: ${s.next_release}</p>` : "");
+});}
+function openEp(i,j){ show(() => {
+  const e = cat.series[i].episodes[j]; h.textContent = "Ep " + e.number;
+  const pages = e.pages[lang] || e.pages.en;
+  m.innerHTML = '<div class="reader">' + pages.map(p => `<img src="${esc(p)}" loading="lazy">`).join("") + "</div>";
+});}
+fetch("catalog.json?" + Date.now()).then(r => r.json()).then(c => {
+  cat = c; const sel = document.getElementById("lang");
+  sel.innerHTML = c.languages.map(l => `<option>${l}</option>`).join("");
+  sel.onchange = () => { lang = sel.value; stack[stack.length-1](); };
+  show(home);
+}).catch(() => m.innerHTML = '<p class="note">No catalog yet. Run the factory once.</p>');
+</script>
+</body>
+</html>
