@@ -53,8 +53,44 @@ TEXT_MODELS = CFG.get("text_models") or [CFG.get("text_model", "openai"), "opena
 _model_i = 0
 
 
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODELS = CFG.get("gemini_models") or ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
+_gem_i = 0
+
+
+def ask_gemini(system, user, json_mode, retries=8):
+    global _gem_i
+    for i in range(retries):
+        model = GEMINI_MODELS[_gem_i % len(GEMINI_MODELS)]
+        body = {"systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "user", "parts": [{"text": user}]}],
+                "generationConfig": {"temperature": 0.9}}
+        if json_mode:
+            body["generationConfig"]["responseMimeType"] = "application/json"
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
+                              json=body, timeout=240)
+            if r.status_code == 404:
+                log(f"gemini model {model} not found, trying next")
+                _gem_i += 1
+                continue
+            if r.status_code == 429:
+                log("gemini rate limit, waiting 60s")
+                time.sleep(60)
+                continue
+            r.raise_for_status()
+            return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+        except Exception as e:
+            log("gemini retry", i + 1, model, str(e)[:200])
+            time.sleep(10 * (i + 1))
+    raise RuntimeError("Gemini API failed")
+
+
 def ask_text(system, user, retries=8, json_mode=False):
     global _model_i
+    if GEMINI_KEY:
+        return ask_gemini(system, user, json_mode)
     for i in range(retries):
         model = TEXT_MODELS[_model_i % len(TEXT_MODELS)]
         body = {"model": model,
@@ -79,6 +115,9 @@ def ask_text(system, user, retries=8, json_mode=False):
 
 
 def show_models():
+    log("text provider:", "Gemini" if GEMINI_KEY else "Pollinations")
+    if GEMINI_KEY:
+        return
     try:
         r = requests.get("https://text.pollinations.ai/models", headers=headers(), timeout=60)
         names = [m.get("name") for m in r.json() if isinstance(m, dict)]
@@ -401,7 +440,7 @@ def make_episode(s, n):
 # ---------------------------------------------------------------- catalog
 def build_catalog(all_series):
     base = SITE or "."
-    out = {"updated": datetime.datetime.utcnow().isoformat() + "Z", "languages": CFG["languages"], "series": []}
+    out = {"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "languages": CFG["languages"], "series": []}
     for s in all_series:
         if not s["start_date"]:
             continue
