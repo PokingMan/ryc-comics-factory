@@ -53,8 +53,16 @@
   ]
  },
  "seed": 749709,
- "start_date": null,
- "episodes": [],
- "recaps": [],
+ "start_date": "2026-12-04",
+ "episodes": [
+  {
+   "number": 1,
+   "title": "The Resonance of Ash",
+   "panels": 30
+  }
+ ],
+ "recaps": [
+  "On the somber anniversary of her clan's downfall, Ryn visits the scorched ruins to sound their ancestral bronze bell one last time. The solitary chime summons an enigmatic masked warrior who defends himself using a secret technique known only to Ryn's long-lost brother."
+ ],
  "created": "2026-12-04"
 }

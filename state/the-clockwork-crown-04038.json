@@ -1,0 +1,50 @@
+{
+ "id": "the-clockwork-crown-04038",
+ "genre": "romance fantasy with a secret royal identity",
+ "bible": {
+  "title": "The Clockwork Crown",
+  "logline": "A runaway crown princess living as a humble clockmaker must repair a forbidden royal relic for the empire's sternest investigator without exposing her true bloodline or her growing feelings for him.",
+  "description": "Disguised as an ordinary clockmaker's apprentice, Crown Princess Aurelia wants nothing to do with the court that betrayed her. But when the fearsome Duke Luke brings a damaged imperial core to her workshop, one slip of her hereditary magic could cost her freedom. Caught between a web of courtly treason and an unexpected romance, she must keep her ticking heart a secret.",
+  "tags": [
+   "Romance Fantasy",
+   "Secret Royalty",
+   "Opposites Attract",
+   "Mystery"
+  ],
+  "characters": [
+   {
+    "name": "Aurelia 'Ren' Vance",
+    "role": "Disguised Crown Princess",
+    "look": "18 years old, messy chestnut-brown hair pinned up, warm hazel eyes that flash gold with magic, brass-rimmed goggles on forehead, brown leather artisan vest over a cream linen shirt with copper wrist gauntlets."
+   },
+   {
+    "name": "Duke Luke Sterling",
+    "role": "Imperial High Inquisitor",
+    "look": "22 years old, side-swept jet-black hair, piercing icy-blue eyes, tailored midnight-navy imperial uniform coat with silver braided epaulets, crisp white cravat, and polished black riding boots."
+   },
+   {
+    "name": "Lord Julian Vance",
+    "role": "Corrupt Regent and Treasonous Uncle",
+    "look": "45 years old, slicked-back silver hair, cold amber eyes, rich crimson velvet doublet embroidered with golden thread, and heavy gold signet rings on gloved fingers."
+   }
+  ],
+  "season_arc": "Living in exile, Aurelia conceals her identity while helping Luke repair the empire's magical barrier core, steadily falling in love with the man tasked with hunting her down. At mid-season, the corrupt regent Julian presents an imposter princess to seize absolute power, forcing Luke to uncover Aurelia's secret and decide between the law of the realm and the woman he cherishes. By the season finale, Aurelia publically reveals her true crown authority during the Grand Jubilee to expose Julian and save Luke, stepping forward as rightful heir with Luke pledged by her side.",
+  "episodes": [
+   "While working in her quiet workshop, apprentice clockmaker Ren is confronted by Duke Luke Sterling demanding she restore a fractured imperial relic, only for the artifact to immediately ignite with golden royal magic at her touch.",
+   "Aurelia bluffs that the magical reaction was merely an alchemical spark, but Luke places her under imperial surveillance and locks them inside the workshop until the repairs are complete.",
+   "During a late-night restoration session, Aurelia accidentally cuts her finger on a glass gear, and Luke notices her spilled blood shimmers with the iridescent gold of the royal lineage before she can pull away.",
+   "Aurelia douses the lamps to hide the glowing stain, but a masked royal assassin crashes through the workshop glass ceiling with a blade aimed directly at Luke.",
+   "Aurelia triggers a mechanical counterweight trap to neutralize the assassin, earning Luke's protective gratitude and an inescapable invitation to the upcoming imperial palace banquet.",
+   "Disguised in a silk ballgown, Aurelia dances with an enchanted Luke in the palace gardens until her traitorous uncle Julian approaches with a look of dawning recognition.",
+   "Luke shields Aurelia from Julian's scrutiny by introducing her as his distinguished guest, but Julian announces to the court that the missing princess's personal diary has been found and will be unsealed at midnight.",
+   "Aurelia slips into the palace archives to steal the diary before her childhood handwriting is recognized, only to turn around and find Luke already holding the book.",
+   "Luke reveals he noticed her intimate familiarity with the palace corridors and demands her true name, right before a hidden palace dart strikes his shoulder.",
+   "Aurelia unleashes her forbidden royal restoration aura to cure the fast-acting poison, realizing as Luke opens his eyes that her face is fully illuminated by the glowing crest of the true crown princess."
+  ]
+ },
+ "seed": 638745,
+ "start_date": null,
+ "episodes": [],
+ "recaps": [],
+ "created": "2026-12-04"
+}
